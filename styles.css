@@ -540,20 +540,25 @@ figcaption {
 
 /* Keep in sync with the media query in script.js */
 @media (min-width: 960px) {
+  /* Center the visible folder and leaflet on wide screens.
+     Every section page shares these edges so the header stays put. */
   html {
     scrollbar-gutter: stable;
-  }
-
-  /* Center the visible folder and leaflet on wide screens */
-  .js {
     --layout-max: 90rem;
     --leaflet-gap: 2rem; /* empty space right of the leaflet, inside .layout */
     --layout-left: max(var(--edge), (100% - var(--layout-max) + var(--leaflet-gap)) / 2);
   }
 
-  .js .site-header {
+  .site-header {
     padding-left: calc(var(--layout-left) - var(--edge) + var(--pad));
     padding-right: calc(var(--layout-left) - var(--edge) + var(--pad));
+  }
+
+  /* A folder without a leaflet spans the same visible width */
+  .layout {
+    max-width: calc(var(--layout-max) - var(--leaflet-gap));
+    margin-left: var(--layout-left);
+    margin-right: var(--layout-left);
   }
 
   .js .layout {

@@ -64,6 +64,9 @@
     const inset = num("--inset");
     const slope = num("--slope");
     const overlap = num("--overlap");
+    // WebKit can run this script before the stylesheet applies.
+    // The load handlers below draw the tabs once the sizes are known.
+    if ([tabH, step, inset, slope, overlap].some(Number.isNaN)) return;
     const avail = list.clientWidth - inset * 2;
     const widths = tabs.map((tab) => tab.offsetWidth);
     const span = (ids) =>
@@ -341,4 +344,7 @@
   };
   if ("ResizeObserver" in window) new ResizeObserver(onResize).observe(list);
   else window.addEventListener("resize", onResize);
+  document.querySelectorAll('link[rel="stylesheet"]').forEach((link) =>
+    link.addEventListener("load", layout)
+  );
 })();
