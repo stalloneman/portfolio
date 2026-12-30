@@ -1,0 +1,749 @@
+:root {
+  /* Palette */
+  --color-bg: #dedcd0;    /* warm off-white */
+  --color-text: #040000;  /* near-black */
+  --color-rule: #100c09;  /* thin rules */
+  --color-gray: #c7c7c5;  /* media backgrounds and inactive tabs */
+  --color-muted: #3b3831; /* secondary text */
+  --color-paper: #ebe9df; /* leaflet paper */
+
+  --font-mono: "Courier New", Cousine, "Liberation Mono", Courier, monospace;
+
+  --rule: 1px solid var(--color-rule);
+  --pad: clamp(1.25rem, 4vw, 3.5rem);
+  --edge: clamp(0.625rem, 2vw, 1.75rem); /* gap between folder and screen edge */
+  --content: 52rem;
+  --leaflet: 15rem;
+  --overlap: 2.5rem;
+  --measure: 62ch;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.25em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+.placeholder {
+  color: var(--color-muted);
+}
+
+/* Homepage */
+
+.home {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: clamp(3rem, 14vh, 8rem) 1.5rem 4rem;
+}
+
+.home h1 {
+  margin-bottom: 1.25rem;
+  font-size: 1.375rem;
+}
+
+.bio {
+  max-width: var(--measure);
+  margin-bottom: 3rem;
+}
+
+.home h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.0625rem;
+}
+
+.home-links {
+  max-width: 24rem;
+  border-top: var(--rule);
+}
+
+.home-links li {
+  border-bottom: var(--rule);
+}
+
+.home-links a {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+  text-decoration: none;
+}
+
+.home-links a::after {
+  content: "\2192";
+  content: "\2192" / "";
+}
+
+.home-links a:hover {
+  text-decoration: underline;
+}
+
+/* Header */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 2.5rem;
+  padding: 1.25rem var(--pad) 1.5rem;
+  line-height: 1.4;
+}
+
+.site-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.site-nav a {
+  display: inline-block;
+  padding-block: 0.375rem;
+  color: var(--color-muted);
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.site-name:hover,
+.site-nav a:hover {
+  color: var(--color-text);
+  text-decoration: underline;
+}
+
+.site-nav a[aria-current] {
+  color: var(--color-text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+/* Page layout */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  min-height: calc(100vh - 4.5rem);
+  margin-inline: var(--edge);
+}
+
+.tabs {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.folder {
+  grid-area: 2 / 1;
+  min-width: 0;
+  padding: var(--pad) var(--pad) 5rem;
+  border: var(--rule);
+  border-bottom: 0;
+}
+
+.layout-single {
+  grid-template-rows: 1fr;
+}
+
+.layout-single .folder {
+  grid-area: 1 / 1;
+}
+
+/* Tabs (plain links when JavaScript is off) */
+
+.tab-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding: 0 var(--pad) 1.25rem;
+}
+
+.tab-shape {
+  display: none;
+}
+
+/* Folder tabs. Sizes are in px and read by script.js. */
+.js .tab-list {
+  --tab-h: 42;
+  --step: 7;
+  --inset: 20;
+  --slope: 16;
+  --overlap: 4;
+  position: relative;
+  display: block;
+  padding: 0;
+  margin: 0 0 -1px;
+  isolation: isolate;
+}
+
+.sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: var(--rule);
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  background: var(--color-gray);
+}
+
+.sheet.is-front {
+  border-width: 1px 0 0;
+  border-radius: 0;
+  background: var(--color-bg);
+}
+
+.js .tab {
+  position: absolute;
+  display: block;
+  padding: 0 24px;
+  font-size: 16px;
+  line-height: calc(var(--tab-h) * 1px + 2px);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.js .tab span {
+  position: relative;
+}
+
+.js .tab-shape {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.tab-fill {
+  fill: var(--color-gray);
+}
+
+.tab-edge {
+  fill: none;
+  stroke: var(--color-rule);
+  stroke-width: 1;
+}
+
+.js .tab:hover span {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.js .tab[aria-selected="true"] .tab-fill {
+  fill: var(--color-bg);
+}
+
+.js .tab[aria-selected="true"] span {
+  text-decoration: none;
+  text-shadow: 0.7px 0 0 currentColor;
+}
+
+/* In stacked rows the active tab is filled so it stands out in any row */
+.js .is-stacked .tab[aria-selected="true"] {
+  color: var(--color-bg);
+}
+
+.js .is-stacked .tab[aria-selected="true"] .tab-fill {
+  fill: var(--color-muted);
+}
+
+.js .is-stacked .tab[aria-selected="true"]:focus-visible span {
+  outline-color: var(--color-bg);
+}
+
+.js .tab:focus-visible {
+  outline: none;
+}
+
+.js .tab:focus-visible span {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+/* Content */
+
+.panel {
+  max-width: var(--content);
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+.panel + .panel {
+  margin-top: 5rem;
+}
+
+.js .panel + .panel {
+  margin-top: 0;
+}
+
+.panel h1 {
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.625rem, 3vw, 2.125rem);
+  line-height: 1.2;
+}
+
+.panel h1:focus {
+  outline: none;
+}
+
+.panel p {
+  max-width: var(--measure);
+}
+
+.panel p + p {
+  margin-top: 1rem;
+}
+
+.summary {
+  margin-bottom: 1.5rem;
+}
+
+.item {
+  min-width: 0;
+  margin-top: 3rem;
+  padding-top: 2.5rem;
+  border-top: var(--rule);
+  scroll-margin-top: -0.5rem;
+}
+
+.item:focus {
+  outline: none;
+}
+
+.item h2 {
+  margin-bottom: 1.25rem;
+  font-size: 1.5rem;
+}
+
+.facts {
+  display: grid;
+  gap: 1.25rem 2rem;
+}
+
+@container (min-width: 40rem) {
+  .facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.facts dt {
+  font-weight: 700;
+}
+
+/* Images: a thin frame and nothing else */
+
+.media {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: var(--rule);
+  background: var(--color-gray);
+}
+
+.media .placeholder {
+  padding: 0.75rem;
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
+.media img,
+.media video,
+.media iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border: 0;
+  object-fit: cover;
+}
+
+.media-main {
+  aspect-ratio: 16 / 9;
+}
+
+/* Plots, CAD and schematics are shown whole */
+.media-figure img {
+  object-fit: contain;
+  background: #fff;
+}
+
+.gallery {
+  display: grid;
+  gap: 2rem 1.5rem;
+  margin-top: 1.75rem;
+}
+
+@container (min-width: 36rem) {
+  .gallery-photos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.gallery .media-figure:has(img) {
+  aspect-ratio: auto;
+}
+
+.gallery .media-figure img {
+  height: auto;
+}
+
+figcaption {
+  max-width: var(--measure);
+  margin-top: 0.5rem;
+  font-size: 1rem;
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin: 4rem 0 2rem;
+  padding-top: 2rem;
+  border-top: var(--rule);
+}
+
+.pager a {
+  max-width: 22rem;
+  font-weight: 700;
+}
+
+.pager span {
+  display: block;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.pager .next {
+  margin-left: auto;
+  text-align: right;
+}
+
+/* Leaflet: a sheet of paper clipped over the folder edge */
+
+.leaflet {
+  min-width: 0;
+}
+
+.clip {
+  display: none;
+}
+
+.leaflet-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.leaflet-project {
+  margin: 0.25rem 0 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgb(16 12 9 / 0.25);
+  color: var(--color-muted);
+}
+
+.toc-list {
+  border-left: var(--rule);
+}
+
+.toc-list a {
+  display: block;
+  margin-left: -1px;
+  padding: 0.5rem 0 0.5rem 1rem;
+  border-left: 4px solid transparent;
+  color: var(--color-muted);
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.toc-list a:hover {
+  color: var(--color-text);
+  text-decoration: underline;
+}
+
+.toc-list a[aria-current] {
+  border-left-color: var(--color-text);
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.toc-list a:focus-visible {
+  outline-offset: -2px;
+}
+
+.toc-toggle {
+  display: none;
+}
+
+/* Keep in sync with the media query in script.js */
+@media (min-width: 960px) {
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  /* Center the visible folder and leaflet on wide screens */
+  .js {
+    --layout-max: 90rem;
+    --leaflet-gap: 2rem; /* empty space right of the leaflet, inside .layout */
+    --layout-left: max(var(--edge), (100% - var(--layout-max) + var(--leaflet-gap)) / 2);
+  }
+
+  .js .site-header {
+    padding-left: calc(var(--layout-left) - var(--edge) + var(--pad));
+    padding-right: calc(var(--layout-left) - var(--edge) + var(--pad));
+  }
+
+  .js .layout {
+    grid-template-columns: minmax(0, 1fr) calc(var(--leaflet) - var(--overlap) + var(--leaflet-gap));
+    max-width: var(--layout-max);
+    margin-left: var(--layout-left);
+    margin-right: 0;
+  }
+
+  .js .folder {
+    padding-right: calc(var(--overlap) + var(--pad));
+  }
+
+  .leaflet {
+    grid-area: 2 / 2;
+    position: relative;
+    z-index: 5;
+  }
+
+  .leaflet-sheet {
+    position: sticky;
+    top: 2.5rem;
+    width: var(--leaflet);
+    margin: 2.5rem 0 2.5rem calc(var(--overlap) * -1);
+    padding: 3rem 1.5rem 1.75rem;
+    border: 1px solid rgb(16 12 9 / 0.45);
+    border-radius: 2px;
+    background: var(--color-paper);
+    box-shadow: 0 1px 2px rgb(16 12 9 / 0.12), 0 6px 14px rgb(16 12 9 / 0.1);
+  }
+
+  .clip {
+    display: block;
+    position: absolute;
+    top: -1.25rem;
+    left: calc(var(--overlap) - 12px);
+    width: 24px;
+    height: 64px;
+    overflow: visible;
+    fill: none;
+    stroke: var(--color-rule);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+}
+
+@media (max-width: 959.98px) {
+  .js .layout {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .folder {
+    flex: 1;
+  }
+
+  .item {
+    scroll-margin-top: 2rem;
+  }
+
+  .tabs {
+    order: -2;
+  }
+
+  .js .folder {
+    border-top: 0;
+  }
+
+  .leaflet {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    order: -1;
+    background: var(--color-paper);
+    border: var(--rule);
+    border-top: 0;
+  }
+
+  .toc-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.5rem var(--pad);
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 1rem;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .toc-toggle:focus-visible {
+    outline-offset: -4px;
+  }
+
+  .toc-toggle::after {
+    content: "+";
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .toc-toggle[aria-expanded="true"]::after {
+    content: "\2212";
+  }
+
+  .toc-label {
+    font-weight: 700;
+  }
+
+  .toc-current {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--color-muted);
+    text-align: right;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .toc-body {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: calc(100vh - 4rem);
+    max-height: calc(100dvh - 4rem);
+    overflow-y: auto;
+    padding: 1.25rem var(--pad) 1.5rem;
+    margin-inline: -1px;
+    border: var(--rule);
+    background: var(--color-paper);
+  }
+
+  .leaflet.is-open .toc-body {
+    display: block;
+  }
+
+  .toc-list a {
+    padding-block: 0.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 1rem;
+  }
+
+  .layout {
+    --pad: 1rem;
+  }
+
+  .site-header {
+    gap: 0.5rem;
+    padding-block: 1rem;
+  }
+
+  .site-nav ul {
+    gap: 0 1.125rem;
+  }
+
+  .site-nav a {
+    padding-block: 0.5rem;
+    font-size: 0.9375rem;
+  }
+
+  .js .tab-list {
+    --tab-h: 44;
+    --step: 6;
+    --inset: 6;
+    --slope: 10;
+    --overlap: 8;
+  }
+
+  .js .tab {
+    padding: 0 16px;
+    font-size: 15px;
+  }
+
+  .item {
+    margin-top: 2.25rem;
+    padding-top: 2rem;
+    scroll-margin-top: 2.5rem;
+  }
+
+  .item h2 {
+    font-size: 1.25rem;
+  }
+}

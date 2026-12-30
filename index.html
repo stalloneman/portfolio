@@ -1,34 +1,25 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sultan Haidar Ali</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      max-width: 900px;
-      margin: 60px auto;
-      padding: 0 24px;
-      line-height: 1.6;
-    }
-    nav a { margin-right: 20px; }
-  </style>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <h1>Sultan Haidar Ali</h1>
-  <p>Engineer, researcher, and creator.</p>
+  <main class="home">
+    <h1>Sultan Haidar Ali</h1>
+    <p class="bio placeholder">[Placeholder] A short bio, two or three sentences about who I am and what I work on.</p>
 
-  <nav>
-    <a href="engineering/">Engineering</a>
-    <a href="photography/">Photography</a>
-    <a href="film/">Film</a>
-    <a href="painting/">Painting</a>
-    <a href="writing/">Writing</a>
-  </nav>
-
-  <h2>Selected Work</h2>
-  <p>A collection of my technical and creative projects.</p>
+    <h2 id="explore">Explore my work</h2>
+    <ul class="home-links" aria-labelledby="explore">
+      <li><a href="engineering.html">Engineering Projects</a></li>
+      <li><a href="paintings.html">Paintings</a></li>
+      <li><a href="writing.html">Writing</a></li>
+      <li><a href="films.html">Short Films</a></li>
+      <li><a href="photography.html">Photography</a></li>
+    </ul>
+  </main>
 </body>
 </html>
