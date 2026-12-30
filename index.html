@@ -9,60 +9,96 @@
   <script src="script.js" defer></script>
 </head>
 <body>
-  <div class="page">
-    <header class="site-header">
-      <h1>Sultan Haidar Ali</h1>
-    </header>
+  <header class="site-header">
+    <h1>Sultan Haidar Ali</h1>
+  </header>
 
-    <main>
-      <nav class="tabs" aria-label="Sections">
-        <div class="tab-list">
-          <a class="tab" id="tab-engineering" href="#engineering"><svg class="tab-shape" aria-hidden="true" focusable="false"><path class="tab-fill"/><path class="tab-edge"/></svg><span>Engineering Projects</span></a>
-          <a class="tab" id="tab-paintings" href="#paintings"><svg class="tab-shape" aria-hidden="true" focusable="false"><path class="tab-fill"/><path class="tab-edge"/></svg><span>Paintings</span></a>
-          <a class="tab" id="tab-writing" href="#writing"><svg class="tab-shape" aria-hidden="true" focusable="false"><path class="tab-fill"/><path class="tab-edge"/></svg><span>Writing</span></a>
-          <a class="tab" id="tab-films" href="#films"><svg class="tab-shape" aria-hidden="true" focusable="false"><path class="tab-fill"/><path class="tab-edge"/></svg><span>Short Films</span></a>
-          <a class="tab" id="tab-photography" href="#photography"><svg class="tab-shape" aria-hidden="true" focusable="false"><path class="tab-fill"/><path class="tab-edge"/></svg><span>Photography</span></a>
-        </div>
-      </nav>
+  <main class="layout">
+    <nav class="tabs" aria-label="Sections">
+      <div class="tab-list">
+        <a class="tab" id="tab-engineering" href="#engineering"><svg class="tab-shape" aria-hidden="true" focusable="false"><path class="tab-fill"/><path class="tab-edge"/></svg><span>Engineering Projects</span></a>
+        <a class="tab" id="tab-paintings" href="#paintings"><svg class="tab-shape" aria-hidden="true" focusable="false"><path class="tab-fill"/><path class="tab-edge"/></svg><span>Paintings</span></a>
+        <a class="tab" id="tab-writing" href="#writing"><svg class="tab-shape" aria-hidden="true" focusable="false"><path class="tab-fill"/><path class="tab-edge"/></svg><span>Writing</span></a>
+        <a class="tab" id="tab-films" href="#films"><svg class="tab-shape" aria-hidden="true" focusable="false"><path class="tab-fill"/><path class="tab-edge"/></svg><span>Short Films</span></a>
+        <a class="tab" id="tab-photography" href="#photography"><svg class="tab-shape" aria-hidden="true" focusable="false"><path class="tab-fill"/><path class="tab-edge"/></svg><span>Photography</span></a>
+      </div>
+    </nav>
 
-      <div class="folder">
+    <div class="folder">
       <section class="panel" id="engineering" aria-labelledby="engineering-title">
         <h2 id="engineering-title">Engineering Projects</h2>
-        <!-- Each <li> is one item. Replace the placeholder <span> in .media with an <img>, <video> or <iframe>. -->
-        <ul class="items items-grid items-projects">
-          <li class="item">
-            <div class="media"><span class="placeholder">[Image placeholder]</span></div>
-            <div class="item-body">
-              <h3>5 segment continuum robot</h3>
-              <p class="placeholder">[Placeholder] Project description</p>
+        <!-- Shown in the sidebar. -->
+        <p class="panel-summary placeholder">[Placeholder] One or two sentences introducing the engineering projects.</p>
+        <!-- Each <li> is one item and needs a unique id. Its <h3> becomes the sidebar entry. -->
+        <ul class="items">
+          <li class="item item-split" id="five-segment-continuum-robot">
+            <h3><a href="projects/five-segment-continuum-robot.html">5 segment continuum robot</a></h3>
+            <div class="item-grid">
+              <div class="media"><span class="placeholder">[Image placeholder]</span></div>
+              <div class="item-body">
+              <dl class="facts">
+                <div><dt>Problem</dt><dd class="placeholder">[Placeholder] What needed solving.</dd></div>
+                <div><dt>Role</dt><dd class="placeholder">[Placeholder] My part in the work.</dd></div>
+                <div><dt>Result</dt><dd class="placeholder">[Placeholder] What came of it.</dd></div>
+              </dl>
+              <a class="more" href="projects/five-segment-continuum-robot.html" aria-label="View project: 5 segment continuum robot">View project &rarr;</a>
+              </div>
             </div>
           </li>
-          <li class="item">
-            <div class="media"><span class="placeholder">[Image placeholder]</span></div>
-            <div class="item-body">
-              <h3>Constantine - high speed continuum robot</h3>
-              <p class="placeholder">[Placeholder] Project description</p>
+          <li class="item item-split" id="constantine">
+            <h3><a href="projects/constantine.html">Constantine - high speed continuum robot</a></h3>
+            <div class="item-grid">
+              <div class="media"><span class="placeholder">[Image placeholder]</span></div>
+              <div class="item-body">
+              <dl class="facts">
+                <div><dt>Problem</dt><dd class="placeholder">[Placeholder] What needed solving.</dd></div>
+                <div><dt>Role</dt><dd class="placeholder">[Placeholder] My part in the work.</dd></div>
+                <div><dt>Result</dt><dd class="placeholder">[Placeholder] What came of it.</dd></div>
+              </dl>
+              <a class="more" href="projects/constantine.html" aria-label="View project: Constantine - high speed continuum robot">View project &rarr;</a>
+              </div>
             </div>
           </li>
-          <li class="item">
-            <div class="media"><span class="placeholder">[Image placeholder]</span></div>
-            <div class="item-body">
-              <h3>Prototype 85</h3>
-              <p class="placeholder">[Placeholder] Project description</p>
+          <li class="item item-split" id="prototype-85">
+            <h3><a href="projects/prototype-85.html">Prototype 85</a></h3>
+            <div class="item-grid">
+              <div class="media"><span class="placeholder">[Image placeholder]</span></div>
+              <div class="item-body">
+              <dl class="facts">
+                <div><dt>Problem</dt><dd class="placeholder">[Placeholder] What needed solving.</dd></div>
+                <div><dt>Role</dt><dd class="placeholder">[Placeholder] My part in the work.</dd></div>
+                <div><dt>Result</dt><dd class="placeholder">[Placeholder] What came of it.</dd></div>
+              </dl>
+              <a class="more" href="projects/prototype-85.html" aria-label="View project: Prototype 85">View project &rarr;</a>
+              </div>
             </div>
           </li>
-          <li class="item">
-            <div class="media"><span class="placeholder">[Image placeholder]</span></div>
-            <div class="item-body">
-              <h3>EGR304 class project</h3>
-              <p class="placeholder">[Placeholder] Project description</p>
+          <li class="item item-split" id="egr304">
+            <h3><a href="projects/egr304.html">EGR304 class project</a></h3>
+            <div class="item-grid">
+              <div class="media"><span class="placeholder">[Image placeholder]</span></div>
+              <div class="item-body">
+              <dl class="facts">
+                <div><dt>Problem</dt><dd class="placeholder">[Placeholder] What needed solving.</dd></div>
+                <div><dt>Role</dt><dd class="placeholder">[Placeholder] My part in the work.</dd></div>
+                <div><dt>Result</dt><dd class="placeholder">[Placeholder] What came of it.</dd></div>
+              </dl>
+              <a class="more" href="projects/egr304.html" aria-label="View project: EGR304 class project">View project &rarr;</a>
+              </div>
             </div>
           </li>
-          <li class="item">
-            <div class="media"><span class="placeholder">[Image placeholder]</span></div>
-            <div class="item-body">
-              <h3>P-impact</h3>
-              <p class="placeholder">[Placeholder] Project description</p>
+          <li class="item item-split" id="p-impact">
+            <h3><a href="projects/p-impact.html">P-impact</a></h3>
+            <div class="item-grid">
+              <div class="media"><span class="placeholder">[Image placeholder]</span></div>
+              <div class="item-body">
+              <dl class="facts">
+                <div><dt>Problem</dt><dd class="placeholder">[Placeholder] What needed solving.</dd></div>
+                <div><dt>Role</dt><dd class="placeholder">[Placeholder] My part in the work.</dd></div>
+                <div><dt>Result</dt><dd class="placeholder">[Placeholder] What came of it.</dd></div>
+              </dl>
+              <a class="more" href="projects/p-impact.html" aria-label="View project: P-impact">View project &rarr;</a>
+              </div>
             </div>
           </li>
         </ul>
@@ -70,27 +106,35 @@
 
       <section class="panel" id="paintings" aria-labelledby="paintings-title">
         <h2 id="paintings-title">Paintings</h2>
-        <!-- Each <li> is one item. Replace the placeholder <span> in .media with an <img>, <video> or <iframe>. -->
-        <ul class="items items-grid items-portrait">
-          <li class="item">
-            <div class="media"><span class="placeholder">[Image placeholder]</span></div>
-            <div class="item-body">
-              <h3>[Placeholder] Painting 1</h3>
-              <p class="placeholder">[Placeholder] Details</p>
+        <!-- Shown in the sidebar. -->
+        <p class="panel-summary placeholder">[Placeholder] One or two sentences introducing the paintings.</p>
+        <!-- Each <li> is one item and needs a unique id. Its <h3> becomes the sidebar entry. -->
+        <ul class="items">
+          <li class="item item-split" id="painting-1">
+            <h3>[Placeholder] Painting 1</h3>
+            <div class="item-grid">
+              <div class="media media-portrait"><span class="placeholder">[Image placeholder]</span></div>
+              <div class="item-body">
+                <p class="placeholder">[Placeholder] Details</p>
+              </div>
             </div>
           </li>
-          <li class="item">
-            <div class="media"><span class="placeholder">[Image placeholder]</span></div>
-            <div class="item-body">
-              <h3>[Placeholder] Painting 2</h3>
-              <p class="placeholder">[Placeholder] Details</p>
+          <li class="item item-split" id="painting-2">
+            <h3>[Placeholder] Painting 2</h3>
+            <div class="item-grid">
+              <div class="media media-portrait"><span class="placeholder">[Image placeholder]</span></div>
+              <div class="item-body">
+                <p class="placeholder">[Placeholder] Details</p>
+              </div>
             </div>
           </li>
-          <li class="item">
-            <div class="media"><span class="placeholder">[Image placeholder]</span></div>
-            <div class="item-body">
-              <h3>[Placeholder] Painting 3</h3>
-              <p class="placeholder">[Placeholder] Details</p>
+          <li class="item item-split" id="painting-3">
+            <h3>[Placeholder] Painting 3</h3>
+            <div class="item-grid">
+              <div class="media media-portrait"><span class="placeholder">[Image placeholder]</span></div>
+              <div class="item-body">
+                <p class="placeholder">[Placeholder] Details</p>
+              </div>
             </div>
           </li>
         </ul>
@@ -98,23 +142,25 @@
 
       <section class="panel" id="writing" aria-labelledby="writing-title">
         <h2 id="writing-title">Writing</h2>
-        <!-- Each <li> is one piece. Wrap the title in a link to point to the full text. -->
-        <ul class="items items-text">
-          <li class="item">
+        <!-- Shown in the sidebar. -->
+        <p class="panel-summary placeholder">[Placeholder] One or two sentences introducing the writing.</p>
+        <!-- Each <li> is one item and needs a unique id. Its <h3> becomes the sidebar entry. -->
+        <ul class="items">
+          <li class="item" id="writing-1">
+            <h3>[Placeholder] Writing 1</h3>
             <div class="item-body">
-              <h3>[Placeholder] Writing 1</h3>
               <p class="placeholder">[Placeholder] Excerpt or summary</p>
             </div>
           </li>
-          <li class="item">
+          <li class="item" id="writing-2">
+            <h3>[Placeholder] Writing 2</h3>
             <div class="item-body">
-              <h3>[Placeholder] Writing 2</h3>
               <p class="placeholder">[Placeholder] Excerpt or summary</p>
             </div>
           </li>
-          <li class="item">
+          <li class="item" id="writing-3">
+            <h3>[Placeholder] Writing 3</h3>
             <div class="item-body">
-              <h3>[Placeholder] Writing 3</h3>
               <p class="placeholder">[Placeholder] Excerpt or summary</p>
             </div>
           </li>
@@ -123,19 +169,21 @@
 
       <section class="panel" id="films" aria-labelledby="films-title">
         <h2 id="films-title">Short Films</h2>
-        <!-- Each <li> is one item. Replace the placeholder <span> in .media with an <img>, <video> or <iframe>. -->
-        <ul class="items items-grid items-wide">
-          <li class="item">
-            <div class="media"><span class="placeholder">[Video placeholder]</span></div>
+        <!-- Shown in the sidebar. -->
+        <p class="panel-summary placeholder">[Placeholder] One or two sentences introducing the short films.</p>
+        <!-- Each <li> is one item and needs a unique id. Its <h3> becomes the sidebar entry. -->
+        <ul class="items">
+          <li class="item" id="film-1">
+            <h3>[Placeholder] Film 1</h3>
+            <div class="media media-wide"><span class="placeholder">[Video placeholder]</span></div>
             <div class="item-body">
-              <h3>[Placeholder] Film 1</h3>
               <p class="placeholder">[Placeholder] Film description</p>
             </div>
           </li>
-          <li class="item">
-            <div class="media"><span class="placeholder">[Video placeholder]</span></div>
+          <li class="item" id="film-2">
+            <h3>[Placeholder] Film 2</h3>
+            <div class="media media-wide"><span class="placeholder">[Video placeholder]</span></div>
             <div class="item-body">
-              <h3>[Placeholder] Film 2</h3>
               <p class="placeholder">[Placeholder] Film description</p>
             </div>
           </li>
@@ -144,33 +192,53 @@
 
       <section class="panel" id="photography" aria-labelledby="photography-title">
         <h2 id="photography-title">Photography</h2>
-        <!-- Each <li> is one item. Replace the placeholder <span> in .media with an <img>, <video> or <iframe>. -->
-        <ul class="items items-grid items-photo">
-          <li class="item">
-            <div class="media"><span class="placeholder">[Image placeholder]</span></div>
-            <div class="item-body">
-              <h3>[Placeholder] Photo 1</h3>
-              <p class="placeholder">[Placeholder] Caption</p>
+        <!-- Shown in the sidebar. -->
+        <p class="panel-summary placeholder">[Placeholder] One or two sentences introducing the photography.</p>
+        <!-- Each <li> is one item and needs a unique id. Its <h3> becomes the sidebar entry. -->
+        <ul class="items">
+          <li class="item item-split" id="photo-1">
+            <h3>[Placeholder] Photo 1</h3>
+            <div class="item-grid">
+              <div class="media"><span class="placeholder">[Image placeholder]</span></div>
+              <div class="item-body">
+                <p class="placeholder">[Placeholder] Caption</p>
+              </div>
             </div>
           </li>
-          <li class="item">
-            <div class="media"><span class="placeholder">[Image placeholder]</span></div>
-            <div class="item-body">
-              <h3>[Placeholder] Photo 2</h3>
-              <p class="placeholder">[Placeholder] Caption</p>
+          <li class="item item-split" id="photo-2">
+            <h3>[Placeholder] Photo 2</h3>
+            <div class="item-grid">
+              <div class="media"><span class="placeholder">[Image placeholder]</span></div>
+              <div class="item-body">
+                <p class="placeholder">[Placeholder] Caption</p>
+              </div>
             </div>
           </li>
-          <li class="item">
-            <div class="media"><span class="placeholder">[Image placeholder]</span></div>
-            <div class="item-body">
-              <h3>[Placeholder] Photo 3</h3>
-              <p class="placeholder">[Placeholder] Caption</p>
+          <li class="item item-split" id="photo-3">
+            <h3>[Placeholder] Photo 3</h3>
+            <div class="item-grid">
+              <div class="media"><span class="placeholder">[Image placeholder]</span></div>
+              <div class="item-body">
+                <p class="placeholder">[Placeholder] Caption</p>
+              </div>
             </div>
           </li>
         </ul>
       </section>
+    </div>
+
+    <aside class="sidebar" aria-label="Contents" hidden>
+      <div class="sidebar-inner">
+        <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-body"><span class="toc-label">Contents</span><span class="toc-current"></span></button>
+        <div class="toc-body" id="toc-body">
+          <div class="toc-summary"></div>
+          <nav aria-label="On this page">
+            <p class="toc-heading">Contents</p>
+            <ol class="toc-list"></ol>
+          </nav>
+        </div>
       </div>
-    </main>
-  </div>
+    </aside>
+  </main>
 </body>
 </html>
