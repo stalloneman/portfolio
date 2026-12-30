@@ -4,45 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sultan Haidar Ali</title>
-  <meta name="description" content="A collection of my technical and creative projects.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
-<body id="top">
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="site-name" href="#top">Sultan Haidar Ali</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-      <nav id="site-nav" class="site-nav" aria-label="Sections">
-        <ul>
-          <li><a href="#engineering">Engineering Projects</a></li>
-          <li><a href="#paintings">Paintings</a></li>
-          <li><a href="#writing">Writing</a></li>
-          <li><a href="#films">Short Films</a></li>
-          <li><a href="#photography">Photography</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main" tabindex="-1">
-    <div class="intro">
+<body>
+  <div class="page">
+    <header class="site-header">
       <h1>Sultan Haidar Ali</h1>
-      <p class="tagline">Engineer, researcher, and creator.</p>
-      <div class="intro-work">
-        <p class="label">Selected Work</p>
-        <p>A collection of my technical and creative projects.</p>
-      </div>
-    </div>
+    </header>
 
-    <section class="section" id="engineering" aria-labelledby="engineering-title">
-      <div class="section-inner">
+    <main>
+      <nav class="tabs" aria-label="Sections">
+        <div class="tab-list">
+          <a class="tab" id="tab-engineering" href="#engineering"><svg class="tab-shape" aria-hidden="true" focusable="false"><path class="tab-fill"/><path class="tab-edge"/></svg><span>Engineering Projects</span></a>
+          <a class="tab" id="tab-paintings" href="#paintings"><svg class="tab-shape" aria-hidden="true" focusable="false"><path class="tab-fill"/><path class="tab-edge"/></svg><span>Paintings</span></a>
+          <a class="tab" id="tab-writing" href="#writing"><svg class="tab-shape" aria-hidden="true" focusable="false"><path class="tab-fill"/><path class="tab-edge"/></svg><span>Writing</span></a>
+          <a class="tab" id="tab-films" href="#films"><svg class="tab-shape" aria-hidden="true" focusable="false"><path class="tab-fill"/><path class="tab-edge"/></svg><span>Short Films</span></a>
+          <a class="tab" id="tab-photography" href="#photography"><svg class="tab-shape" aria-hidden="true" focusable="false"><path class="tab-fill"/><path class="tab-edge"/></svg><span>Photography</span></a>
+        </div>
+      </nav>
+
+      <div class="folder">
+      <section class="panel" id="engineering" aria-labelledby="engineering-title">
         <h2 id="engineering-title">Engineering Projects</h2>
         <!-- Each <li> is one item. Replace the placeholder <span> in .media with an <img>, <video> or <iframe>. -->
-        <ul class="items items-rows">
+        <ul class="items items-grid items-projects">
           <li class="item">
             <div class="media"><span class="placeholder">[Image placeholder]</span></div>
             <div class="item-body">
@@ -79,11 +66,9 @@
             </div>
           </li>
         </ul>
-      </div>
-    </section>
+      </section>
 
-    <section class="section" id="paintings" aria-labelledby="paintings-title">
-      <div class="section-inner">
+      <section class="panel" id="paintings" aria-labelledby="paintings-title">
         <h2 id="paintings-title">Paintings</h2>
         <!-- Each <li> is one item. Replace the placeholder <span> in .media with an <img>, <video> or <iframe>. -->
         <ul class="items items-grid items-portrait">
@@ -109,11 +94,9 @@
             </div>
           </li>
         </ul>
-      </div>
-    </section>
+      </section>
 
-    <section class="section" id="writing" aria-labelledby="writing-title">
-      <div class="section-inner">
+      <section class="panel" id="writing" aria-labelledby="writing-title">
         <h2 id="writing-title">Writing</h2>
         <!-- Each <li> is one piece. Wrap the title in a link to point to the full text. -->
         <ul class="items items-text">
@@ -136,11 +119,9 @@
             </div>
           </li>
         </ul>
-      </div>
-    </section>
+      </section>
 
-    <section class="section" id="films" aria-labelledby="films-title">
-      <div class="section-inner">
+      <section class="panel" id="films" aria-labelledby="films-title">
         <h2 id="films-title">Short Films</h2>
         <!-- Each <li> is one item. Replace the placeholder <span> in .media with an <img>, <video> or <iframe>. -->
         <ul class="items items-grid items-wide">
@@ -159,11 +140,9 @@
             </div>
           </li>
         </ul>
-      </div>
-    </section>
+      </section>
 
-    <section class="section" id="photography" aria-labelledby="photography-title">
-      <div class="section-inner">
+      <section class="panel" id="photography" aria-labelledby="photography-title">
         <h2 id="photography-title">Photography</h2>
         <!-- Each <li> is one item. Replace the placeholder <span> in .media with an <img>, <video> or <iframe>. -->
         <ul class="items items-grid items-photo">
@@ -189,15 +168,9 @@
             </div>
           </li>
         </ul>
+      </section>
       </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <p>Sultan Haidar Ali</p>
-      <a href="#top">Back to top</a>
-    </div>
-  </footer>
+    </main>
+  </div>
 </body>
 </html>
