@@ -86,10 +86,64 @@ a {
 
 /* Homepage */
 
+.home-spurs {
+  display: none;
+}
+
 .home {
   max-width: 40rem;
   margin: 0 auto;
   padding: clamp(3rem, 14vh, 8rem) 1.5rem 4rem;
+}
+
+/* Side gutters are wide enough for the spur photos from 64rem up.
+   Below that the decorations stay hidden so they never crowd the text. */
+@media (min-width: 64rem) {
+  .home-spurs {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .home {
+    position: relative;
+    z-index: 1;
+  }
+
+  .home-spurs img {
+    --spur-h: min(82vh, 42rem);
+    --gutter: calc((100vw - 46rem) / 2);
+    --plain-h: min(var(--spur-h), calc(var(--gutter) / 0.5099));
+    --rowel-h: min(var(--spur-h), calc(var(--gutter) / 0.6438));
+    --pair-h: max(var(--plain-h), var(--rowel-h));
+    --name-top: clamp(3rem, 14vh, 8rem);
+    position: absolute;
+    width: min(calc(var(--spur-h) * var(--spur-ratio)), var(--gutter));
+    height: auto;
+  }
+
+  /* Rowel spur returns to the left, upright, with its top near the name. */
+  .home-spurs img.home-spur-rowel {
+    --spur-ratio: 0.6438;
+    top: max(0.75rem, calc(var(--name-top) - var(--rowel-h) * 0.041));
+    left: calc((100vw - 40rem) / 4);
+    transform: translateX(-50%);
+  }
+
+  /* Plain spur returns to the right, upside down, and stays at the previous
+     pair height or lower so its top sits clearly below the left spur. */
+  .home-spurs img.home-spur-plain {
+    --spur-ratio: 0.5099;
+    top: max(
+      calc(50% - var(--pair-h) / 2),
+      calc(var(--name-top) + 4.5rem - var(--plain-h) * 0.037)
+    );
+    right: calc((100vw - 40rem) / 4);
+    transform: translateX(50%) rotate(180deg);
+  }
 }
 
 .home h1 {
