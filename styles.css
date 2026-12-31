@@ -117,22 +117,21 @@ a {
     --spur-h: min(82vh, 42rem);
     position: absolute;
     top: 50%;
-    width: min(calc(var(--spur-h) * 241 / 390), calc((100vw - 46rem) / 2));
+    width: min(calc(var(--spur-h) * var(--spur-ratio)), calc((100vw - 46rem) / 2));
     height: auto;
-    opacity: 0.78;
     transform: translateY(-50%);
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 3%, #000 97%, transparent);
-    mask-image: linear-gradient(to bottom, transparent, #000 3%, #000 97%, transparent);
   }
 
-  .home-spurs img:first-child {
+  .home-spurs img.home-spur-rowel {
+    --spur-ratio: 0.6438;
     left: calc((100vw - 40rem) / 4);
     transform: translate(-50%, -50%);
   }
 
-  .home-spurs img:last-child {
+  .home-spurs img.home-spur-plain {
+    --spur-ratio: 0.5099;
     right: calc((100vw - 40rem) / 4);
-    transform: translate(50%, -50%) scaleX(-1);
+    transform: translate(50%, -50%);
   }
 }
 
