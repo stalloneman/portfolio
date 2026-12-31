@@ -114,14 +114,15 @@ a {
   }
 
   .home-spurs img {
+    --spur-h: min(82vh, 42rem);
     position: absolute;
     top: 50%;
-    width: min(18rem, calc((100vw - 40rem) / 2 - 3.5rem));
+    width: min(calc(var(--spur-h) * 241 / 390), calc((100vw - 46rem) / 2));
     height: auto;
-    opacity: 0.52;
+    opacity: 0.78;
     transform: translateY(-50%);
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
-    mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 3%, #000 97%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 3%, #000 97%, transparent);
   }
 
   .home-spurs img:first-child {
