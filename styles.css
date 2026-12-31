@@ -86,10 +86,53 @@ a {
 
 /* Homepage */
 
+.home-spurs {
+  display: none;
+}
+
 .home {
   max-width: 40rem;
   margin: 0 auto;
   padding: clamp(3rem, 14vh, 8rem) 1.5rem 4rem;
+}
+
+/* Side gutters are wide enough for the spur photos from 64rem up.
+   Below that the decorations stay hidden so they never crowd the text. */
+@media (min-width: 64rem) {
+  .home-spurs {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .home {
+    position: relative;
+    z-index: 1;
+  }
+
+  .home-spurs img {
+    position: absolute;
+    top: 50%;
+    width: min(18rem, calc((100vw - 40rem) / 2 - 3.5rem));
+    height: auto;
+    opacity: 0.52;
+    transform: translateY(-50%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+  }
+
+  .home-spurs img:first-child {
+    left: calc((100vw - 40rem) / 4);
+    transform: translate(-50%, -50%);
+  }
+
+  .home-spurs img:last-child {
+    right: calc((100vw - 40rem) / 4);
+    transform: translate(50%, -50%) scaleX(-1);
+  }
 }
 
 .home h1 {

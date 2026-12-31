@@ -5,7 +5,7 @@ Static site for Sultan Haidar Ali. There is no build step: open `index.html` in 
 
 ## Files
 
-- `index.html`: homepage with the bio and links to each section
+- `index.html`: homepage with the bio and links to each section. On wide screens, faint spur photos sit in the side margins (`assets/spurs-side.jpg`).
 - `engineering.html`: one folder tab per engineering project, each holding the full write-up
 - `paintings.html`, `writing.html`, `films.html`, `photography.html`: placeholder pages for the other sections
 - `styles.css`: layout, with the palette, font stack and widths in `:root`
