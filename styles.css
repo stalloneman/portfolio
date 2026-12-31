@@ -119,20 +119,28 @@ a {
     --plain-h: min(var(--spur-h), calc(var(--gutter) / 0.5099));
     --rowel-h: min(var(--spur-h), calc(var(--gutter) / 0.6438));
     --pair-h: max(var(--plain-h), var(--rowel-h));
+    --name-top: clamp(3rem, 14vh, 8rem);
     position: absolute;
-    top: calc(50% - var(--pair-h) / 2);
     width: min(calc(var(--spur-h) * var(--spur-ratio)), var(--gutter));
     height: auto;
   }
 
-  .home-spurs img.home-spur-plain {
-    --spur-ratio: 0.5099;
+  /* Rowel spur returns to the left, upright, with its top near the name. */
+  .home-spurs img.home-spur-rowel {
+    --spur-ratio: 0.6438;
+    top: max(0.75rem, calc(var(--name-top) - var(--rowel-h) * 0.041));
     left: calc((100vw - 40rem) / 4);
     transform: translateX(-50%);
   }
 
-  .home-spurs img.home-spur-rowel {
-    --spur-ratio: 0.6438;
+  /* Plain spur returns to the right, upside down, and stays at the previous
+     pair height or lower so its top sits clearly below the left spur. */
+  .home-spurs img.home-spur-plain {
+    --spur-ratio: 0.5099;
+    top: max(
+      calc(50% - var(--pair-h) / 2),
+      calc(var(--name-top) + 4.5rem - var(--plain-h) * 0.037)
+    );
     right: calc((100vw - 40rem) / 4);
     transform: translateX(50%) rotate(180deg);
   }
