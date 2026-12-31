@@ -122,16 +122,16 @@ a {
     transform: translateY(-50%);
   }
 
-  .home-spurs img.home-spur-rowel {
-    --spur-ratio: 0.6438;
+  .home-spurs img.home-spur-plain {
+    --spur-ratio: 0.5099;
     left: calc((100vw - 40rem) / 4);
     transform: translate(-50%, -50%);
   }
 
-  .home-spurs img.home-spur-plain {
-    --spur-ratio: 0.5099;
+  .home-spurs img.home-spur-rowel {
+    --spur-ratio: 0.6438;
     right: calc((100vw - 40rem) / 4);
-    transform: translate(50%, -50%);
+    transform: translate(50%, -50%) rotate(180deg);
   }
 }
 
