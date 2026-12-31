@@ -115,23 +115,26 @@ a {
 
   .home-spurs img {
     --spur-h: min(82vh, 42rem);
+    --gutter: calc((100vw - 46rem) / 2);
+    --plain-h: min(var(--spur-h), calc(var(--gutter) / 0.5099));
+    --rowel-h: min(var(--spur-h), calc(var(--gutter) / 0.6438));
+    --pair-h: max(var(--plain-h), var(--rowel-h));
     position: absolute;
-    top: 50%;
-    width: min(calc(var(--spur-h) * var(--spur-ratio)), calc((100vw - 46rem) / 2));
+    top: calc(50% - var(--pair-h) / 2);
+    width: min(calc(var(--spur-h) * var(--spur-ratio)), var(--gutter));
     height: auto;
-    transform: translateY(-50%);
   }
 
   .home-spurs img.home-spur-plain {
     --spur-ratio: 0.5099;
     left: calc((100vw - 40rem) / 4);
-    transform: translate(-50%, -50%);
+    transform: translateX(-50%);
   }
 
   .home-spurs img.home-spur-rowel {
     --spur-ratio: 0.6438;
     right: calc((100vw - 40rem) / 4);
-    transform: translate(50%, -50%) rotate(180deg);
+    transform: translateX(50%) rotate(180deg);
   }
 }
 
