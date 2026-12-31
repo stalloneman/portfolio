@@ -114,29 +114,37 @@ a {
   }
 
   .home-spurs img {
+    /* Both cutouts are 1:1 crops of the 528x378 source photo, so one scale
+       keeps the spurs in the same proportion they have in that photograph.
+       The plain spur is the taller crop (406px). Cap that crop at the old
+       maximum height, and cap both crops so neither exceeds its gutter. */
     --spur-h: min(82vh, 42rem);
     --gutter: calc((100vw - 46rem) / 2);
-    --plain-h: min(var(--spur-h), calc(var(--gutter) / 0.5099));
-    --rowel-h: min(var(--spur-h), calc(var(--gutter) / 0.6438));
+    --spur-scale: min(
+      calc(var(--spur-h) / 406px),
+      calc(var(--gutter) / 253px),
+      calc(var(--gutter) / 207px)
+    );
+    --rowel-h: calc(393px * var(--spur-scale));
+    --plain-h: calc(406px * var(--spur-scale));
     --pair-h: max(var(--plain-h), var(--rowel-h));
     --name-top: clamp(3rem, 14vh, 8rem);
     position: absolute;
-    width: min(calc(var(--spur-h) * var(--spur-ratio)), var(--gutter));
+    width: calc(var(--spur-src-w) * var(--spur-scale));
     height: auto;
   }
 
-  /* Rowel spur returns to the left, upright, with its top near the name. */
+  /* Rowel spur stays on the left, upright, with its top near the name. */
   .home-spurs img.home-spur-rowel {
-    --spur-ratio: 0.6438;
+    --spur-src-w: 253px;
     top: max(0.75rem, calc(var(--name-top) - var(--rowel-h) * 0.041));
     left: calc((100vw - 40rem) / 4);
     transform: translateX(-50%);
   }
 
-  /* Plain spur returns to the right, upside down, and stays at the previous
-     pair height or lower so its top sits clearly below the left spur. */
+  /* Plain spur stays on the right, upside down, and lower than the left spur. */
   .home-spurs img.home-spur-plain {
-    --spur-ratio: 0.5099;
+    --spur-src-w: 207px;
     top: max(
       calc(50% - var(--pair-h) / 2),
       calc(var(--name-top) + 4.5rem - var(--plain-h) * 0.037)
