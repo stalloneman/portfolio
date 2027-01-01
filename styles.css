@@ -438,6 +438,18 @@ a {
   font-size: 1.5rem;
 }
 
+.item h3 {
+  margin-bottom: 1rem;
+  font-size: 1.125rem;
+}
+
+.item .item {
+  margin-top: 2.25rem;
+  padding-top: 0;
+  border-top: 0;
+  scroll-margin-top: inherit;
+}
+
 .facts {
   display: grid;
   gap: 1.25rem 2rem;
@@ -451,6 +463,63 @@ a {
 
 .facts dt {
   font-weight: 700;
+}
+
+.requirements {
+  margin-top: 1.75rem;
+}
+
+.project-meta {
+  display: grid;
+  gap: 0.2rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.project-meta div {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.project-meta dt {
+  color: var(--color-muted);
+}
+
+.js .project-meta {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.steps {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.item > figure {
+  margin-top: 1.25rem;
+}
+
+.steps figure,
+.item > figure {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.steps figure p,
+.item > figure > p {
+  max-width: var(--measure);
+}
+
+.steps figure figcaption,
+.item > figure figcaption {
+  margin-top: 0;
 }
 
 /* Images: a thin frame and nothing else */
@@ -554,17 +623,58 @@ figcaption {
   display: none;
 }
 
-.leaflet-title {
+.leaflet-project {
+  margin: 0 0 0.75rem;
   font-size: 1.125rem;
   font-weight: 700;
   line-height: 1.3;
 }
 
-.leaflet-project {
-  margin: 0.25rem 0 1.25rem;
+.leaflet-meta {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0 0 0.85rem;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.leaflet-meta div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.55rem;
+}
+
+.leaflet-meta dt {
+  flex: 0 0 3.4rem;
+  color: var(--color-muted);
+}
+
+.leaflet-meta dd {
+  flex: 1 0 auto;
+  min-width: 0;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.leaflet-note {
+  margin: 0 0 1rem;
   padding-bottom: 1rem;
   border-bottom: 1px solid rgb(16 12 9 / 0.25);
   color: var(--color-muted);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.leaflet-meta + nav,
+.leaflet-note[hidden] + nav {
+  padding-top: 0.15rem;
+  border-top: 1px solid rgb(16 12 9 / 0.25);
+}
+
+.toc-list a.toc-sub {
+  padding-left: 1.65rem;
+  font-size: 0.9375rem;
 }
 
 .toc-list {
@@ -574,10 +684,10 @@ figcaption {
 .toc-list a {
   display: block;
   margin-left: -1px;
-  padding: 0.5rem 0 0.5rem 1rem;
+  padding: 0.4rem 0 0.4rem 1rem;
   border-left: 4px solid transparent;
   color: var(--color-muted);
-  line-height: 1.4;
+  line-height: 1.35;
   text-decoration: none;
 }
 
@@ -644,8 +754,12 @@ figcaption {
     position: sticky;
     top: 2.5rem;
     width: var(--leaflet);
+    max-height: calc(100vh - 5rem);
+    max-height: calc(100dvh - 5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     margin: 2.5rem 0 2.5rem calc(var(--overlap) * -1);
-    padding: 3rem 1.5rem 1.75rem;
+    padding: 2.75rem 1.25rem 1.25rem;
     border: 1px solid rgb(16 12 9 / 0.45);
     border-radius: 2px;
     background: var(--color-paper);

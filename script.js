@@ -7,6 +7,8 @@
   const toggle = leaflet.querySelector(".toc-toggle");
   const currentLabel = leaflet.querySelector(".toc-current");
   const projectLabel = leaflet.querySelector(".leaflet-project");
+  const leafletMeta = leaflet.querySelector(".leaflet-meta");
+  const leafletNote = leaflet.querySelector(".leaflet-note");
   const tocList = leaflet.querySelector(".toc-list");
   const desktop = window.matchMedia("(min-width: 960px)");
   const baseTitle = document.title;
@@ -217,10 +219,23 @@
     entries[index].item.scrollIntoView({ behavior: smooth ? "auto" : "instant", block: "start" });
   }
 
+  function fillLeafletMeta(panel) {
+    const values = Array.from(panel.querySelectorAll(".project-meta dd"));
+    ["type", "dates", "status"].forEach((field, i) => {
+      const dest = leafletMeta.querySelector(`[data-field="${field}"]`);
+      const src = values[i];
+      dest.textContent = src ? src.textContent.trim() : "";
+      dest.classList.toggle("placeholder", Boolean(src && src.classList.contains("placeholder")));
+    });
+    const type = values[0] ? values[0].textContent.trim() : "";
+    leafletNote.hidden = type.toLowerCase() !== "research";
+  }
+
   function buildContents(index) {
     const panel = panels[index];
     const prefix = `${panel.id}-`;
     projectLabel.textContent = tabs[index].textContent;
+    fillLeafletMeta(panel);
     tocList.replaceChildren();
     entries = Array.from(panel.querySelectorAll(".item[id]")).map((item, i) => {
       const key = item.id.startsWith(prefix) ? item.id.slice(prefix.length) : item.id;
@@ -228,6 +243,7 @@
       const link = document.createElement("a");
       link.href = `#${panel.id}/${key}`;
       link.textContent = item.dataset.toc || (heading ? heading.textContent.trim() : key);
+      if (item.parentElement.closest(".item")) link.classList.add("toc-sub");
       link.addEventListener("click", (event) => {
         if (!plainClick(event)) return;
         event.preventDefault();

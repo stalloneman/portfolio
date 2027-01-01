@@ -37,6 +37,11 @@
       <!-- Project: 5 segment continuum robot. -->
       <article class="panel" id="five-segment">
         <h1>5 segment continuum robot</h1>
+        <dl class="project-meta">
+          <div><dt>Type</dt><dd class="placeholder">[Placeholder]</dd></div>
+          <div><dt>Dates</dt><dd class="placeholder">[Placeholder]</dd></div>
+          <div><dt>Status</dt><dd class="placeholder">[Placeholder]</dd></div>
+        </dl>
         <p class="summary placeholder">[Placeholder] One-line summary of the project.</p>
         <div class="media media-main"><span class="placeholder">[Main image placeholder]</span></div>
 
@@ -94,53 +99,121 @@
       <!-- Project: Constantine - high speed continuum robot. -->
       <article class="panel" id="constantine">
         <h1>Constantine - high speed continuum robot</h1>
-        <p class="summary placeholder">[Placeholder] One-line summary of the project.</p>
+        <dl class="project-meta">
+          <div><dt>Type</dt><dd>Research</dd></div>
+          <div><dt>Dates</dt><dd class="placeholder">[Placeholder] dates</dd></div>
+          <div><dt>Status</dt><dd>Ongoing</dd></div>
+        </dl>
+        <p class="summary">A slender, fast continuum robot that can navigate and map confined, tight spaces.</p>
         <div class="media media-main"><span class="placeholder">[Main image placeholder]</span></div>
+        <dl class="facts requirements">
+          <div><dt>Slender</dt><dd>Slim enough to enter tight spaces.</dd></div>
+          <div><dt>Proprioception</dt><dd>Knows its shape without external observation, which is unavailable in confined spaces.</dd></div>
+          <div><dt>Mapping</dt><dd>Maps the environment so the robot can inspect it and find faults.</dd></div>
+        </dl>
 
-        <section class="item" id="constantine-overview">
-          <h2>Overview</h2>
-          <dl class="facts">
-            <div><dt>Problem</dt><dd class="placeholder">[Placeholder] What needed solving.</dd></div>
-            <div><dt>Role</dt><dd class="placeholder">[Placeholder] My part in the work.</dd></div>
-            <div><dt>Result</dt><dd class="placeholder">[Placeholder] What came of it.</dd></div>
-          </dl>
+        <section class="item" id="constantine-phase-1" data-toc="Phase 1">
+          <h2>Phase 1 - Hardware development and control verification</h2>
+
+          <section class="item" id="constantine-phase-1-problem">
+            <h3>Problem</h3>
+            <p>Make a slender robot that the previously verified control from the multisegment robot still works on.</p>
+            <p>Make it faster than the multisegment robot.</p>
+          </section>
+
+          <section class="item" id="constantine-phase-1-work">
+            <h3>What I did</h3>
+            <div class="steps">
+              <p>I reviewed the state of the art for inspiration.</p>
+              <figure>
+                <p>I selected, modified, and implemented a custom mechanical design for the performance goals.</p>
+                <div class="media media-figure"><span class="placeholder">[Photo placeholder]</span></div>
+                <figcaption>Design sketches for the custom mechanical layout.</figcaption>
+              </figure>
+              <figure>
+                <p>I selected novel quasi-direct-drive motors, accounting for robot length, speed, and load capacity.</p>
+                <div class="media"><span class="placeholder">[Photo placeholder]</span></div>
+                <figcaption>The prototype during hardware development.</figcaption>
+              </figure>
+              <p>Cable slacking during faster motions hurt tip control.</p>
+              <figure>
+                <p>I implemented custom low-level motor control to counter cable slacking.</p>
+                <div class="media"><span class="placeholder">[Photo placeholder]</span></div>
+                <figcaption>The full segment, assembled for control verification.</figcaption>
+              </figure>
+              <p>I worked closely with a PhD student, iterating the low-level motor-control parameters for the best tip control.</p>
+            </div>
+          </section>
+
+          <section class="item" id="constantine-phase-1-result">
+            <h3>Result</h3>
+            <figure>
+              <p>Fixing the slack led to a 24% improvement in fast tip-tracking performance.</p>
+              <div class="media"><span class="placeholder">[Video placeholder]</span></div>
+              <figcaption>Fast tip tracking after the cable-slack fix.</figcaption>
+            </figure>
+          </section>
         </section>
 
-        <section class="item" id="constantine-design">
-          <h2>Design</h2>
-          <p class="placeholder">[Placeholder] How it was designed and the main decisions made.</p>
-          <div class="gallery">
+        <section class="item" id="constantine-phase-2" data-toc="Phase 2">
+          <h2>Phase 2 - Embedded shape sensing</h2>
+
+          <section class="item" id="constantine-phase-2-problem">
+            <h3>Problem</h3>
+            <p>Reconstruct the robot's shape using only embedded sensing, with no external observation.</p>
+            <p>Verify that the camera used by the controller can be replaced by embedded shape sensing.</p>
+          </section>
+
+          <section class="item" id="constantine-phase-2-work">
+            <h3>What I did</h3>
+            <div class="steps">
+              <p>I reviewed the literature.</p>
+              <p>I investigated options including fiber Bragg gratings (I reached out and got a quote), magnetic sensors, and others, and settled on IMUs as promising.</p>
+              <p>I modified Adafruit's BNO085 library to support eight concurrent IMUs, overcoming its single-sensor limitation.</p>
+              <figure>
+                <p>I distributed IMUs along the robot body.</p>
+                <div class="media"><span class="placeholder">[Photo placeholder]</span></div>
+                <figcaption>IMUs distributed along the robot body.</figcaption>
+              </figure>
+              <p>I built a ROS 2 pipeline synchronizing embedded sensor measurements with OptiTrack motion-capture ground truth.</p>
+              <p>I collected data and trained preliminary models to verify the concept.</p>
+              <p>I trained and evaluated 5,000+ PyTorch neural-network configurations on ASU's SOL supercomputer, investigating architectures, parameters, and sensor inputs for continuum robot shape sensing.</p>
+            </div>
+          </section>
+
+          <section class="item" id="constantine-phase-2-result">
+            <h3>Result</h3>
             <figure>
-              <div class="media media-figure"><span class="placeholder">[CAD or schematic placeholder]</span></div>
-              <figcaption class="placeholder">[Placeholder] Figure caption</figcaption>
+              <p>An embedded sensing pipeline with 1.8% L tip error at 400 Hz, more than 4 times the highest shape reconstruction rate among the compared prior methods, enabling fast closed-loop shape control without external sensing.</p>
+              <div class="media"><span class="placeholder">[Video placeholder]</span></div>
+              <figcaption>Embedded shape sensing without external observation.</figcaption>
             </figure>
-          </div>
+          </section>
         </section>
 
-        <section class="item" id="constantine-testing">
-          <h2>Testing</h2>
-          <p class="placeholder">[Placeholder] How it was built and tested.</p>
-          <div class="gallery gallery-photos">
-            <figure>
-              <div class="media"><span class="placeholder">[Photo placeholder]</span></div>
-              <figcaption class="placeholder">[Placeholder] Photo caption</figcaption>
-            </figure>
-            <figure>
-              <div class="media"><span class="placeholder">[Photo placeholder]</span></div>
-              <figcaption class="placeholder">[Placeholder] Photo caption</figcaption>
-            </figure>
-          </div>
-        </section>
+        <section class="item" id="constantine-phase-3" data-toc="Phase 3">
+          <h2>Phase 3 - Environment reconstruction (ongoing)</h2>
 
-        <section class="item" id="constantine-results">
-          <h2>Results</h2>
-          <p class="placeholder">[Placeholder] What was measured or achieved.</p>
-          <div class="gallery">
-            <figure>
-              <div class="media media-figure"><span class="placeholder">[Plot placeholder]</span></div>
-              <figcaption class="placeholder">[Placeholder] Plot caption</figcaption>
-            </figure>
-          </div>
+          <section class="item" id="constantine-phase-3-problem">
+            <h3>Problem</h3>
+            <p>With live, accurate shape control that works in confined spaces, true navigation needs a map of the environment and the robot's live position within it.</p>
+            <p>I identified SLAM (simultaneous localization and mapping) as the solution.</p>
+          </section>
+
+          <section class="item" id="constantine-phase-3-work">
+            <h3>What I did so far</h3>
+            <div class="steps">
+              <p>I identified cuVSLAM and RTAB-Map as accessible state-of-the-art starting points.</p>
+              <p>I defined a camera specification list for this application.</p>
+              <p>I selected the camera that best fit, weighing specs, cost, and ease of implementation.</p>
+              <p>I implemented RTAB-Map.</p>
+            </div>
+          </section>
+
+          <section class="item" id="constantine-phase-3-result">
+            <h3>Result</h3>
+            <p class="placeholder">[Placeholder] Phase 3 result.</p>
+          </section>
         </section>
 
         <nav class="pager" aria-label="More projects">
@@ -152,6 +225,11 @@
       <!-- Project: Prototype 85. -->
       <article class="panel" id="prototype-85">
         <h1>Prototype 85</h1>
+        <dl class="project-meta">
+          <div><dt>Type</dt><dd class="placeholder">[Placeholder]</dd></div>
+          <div><dt>Dates</dt><dd class="placeholder">[Placeholder]</dd></div>
+          <div><dt>Status</dt><dd class="placeholder">[Placeholder]</dd></div>
+        </dl>
         <p class="summary placeholder">[Placeholder] One-line summary of the project.</p>
         <div class="media media-main"><span class="placeholder">[Main image placeholder]</span></div>
 
@@ -210,6 +288,11 @@
       <!-- Project: EGR304 class project. -->
       <article class="panel" id="egr304">
         <h1>EGR304 class project</h1>
+        <dl class="project-meta">
+          <div><dt>Type</dt><dd class="placeholder">[Placeholder]</dd></div>
+          <div><dt>Dates</dt><dd class="placeholder">[Placeholder]</dd></div>
+          <div><dt>Status</dt><dd class="placeholder">[Placeholder]</dd></div>
+        </dl>
         <p class="summary placeholder">[Placeholder] One-line summary of the project.</p>
         <div class="media media-main"><span class="placeholder">[Main image placeholder]</span></div>
 
@@ -268,6 +351,11 @@
       <!-- Project: P-impact. -->
       <article class="panel" id="p-impact">
         <h1>P-impact</h1>
+        <dl class="project-meta">
+          <div><dt>Type</dt><dd class="placeholder">[Placeholder]</dd></div>
+          <div><dt>Dates</dt><dd class="placeholder">[Placeholder]</dd></div>
+          <div><dt>Status</dt><dd class="placeholder">[Placeholder]</dd></div>
+        </dl>
         <p class="summary placeholder">[Placeholder] One-line summary of the project.</p>
         <div class="media media-main"><span class="placeholder">[Main image placeholder]</span></div>
 
@@ -328,8 +416,13 @@
         <svg class="clip" viewBox="0 0 24 64" aria-hidden="true" focusable="false"><path d="M9 20v26a3.5 3.5 0 0 0 7 0V11a5.5 5.5 0 0 0-11 0v39a7.5 7.5 0 0 0 15 0V18"/></svg>
         <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-body"><span class="toc-label">Contents</span><span class="toc-current"></span></button>
         <div class="toc-body" id="toc-body">
-          <p class="leaflet-title">Engineering</p>
           <p class="leaflet-project"></p>
+          <dl class="leaflet-meta">
+            <div><dt>Type</dt><dd data-field="type"></dd></div>
+            <div><dt>Dates</dt><dd data-field="dates"></dd></div>
+            <div><dt>Status</dt><dd data-field="status"></dd></div>
+          </dl>
+          <p class="leaflet-note" hidden>This write-up leaves out some technical detail: the work was done as part of a lab, and some methods and results remain unpublished.</p>
           <nav aria-label="On this page">
             <ol class="toc-list"></ol>
           </nav>
